@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use TallStackUi\Facades\TallStackUi;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -24,6 +25,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+        $this->configureTallStackUi();
     }
 
     /**
@@ -46,5 +48,24 @@ class AppServiceProvider extends ServiceProvider
                 ->uncompromised()
             : null,
         );
+    }
+
+    /**
+     * Central visual customization of TallStackUI components.
+     *
+     * Component styles must be adjusted only here, never screen by screen.
+     * Brand colors (primary palette) live in the `@theme` block of resources/css/app.css.
+     */
+    protected function configureTallStackUi(): void
+    {
+        TallStackUi::customize()
+            ->button()
+            ->block('wrapper.class')
+            ->replace('transition-all duration-200', 'font-medium transition-all duration-200');
+
+        TallStackUi::customize()
+            ->card()
+            ->block('wrapper.second')
+            ->append('ring-1 ring-gray-200/60 dark:ring-dark-600/50');
     }
 }

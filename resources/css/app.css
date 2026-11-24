@@ -1,8 +1,29 @@
 @import 'tailwindcss';
+@import '../../vendor/tallstackui/tallstackui/css/v4.css';
 
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/tallstackui/tallstackui/src/**/*.php';
+@source '../../vendor/tallstackui/tallstackui/src/**/*.blade.php';
+@source '../../app/Providers/AppServiceProvider.php';
 
+/*
+ * Identidade visual central do TallStackUI.
+ * As cores primárias são definidas somente aqui (Tailwind 4 usa variáveis de tema);
+ * classes de componentes são ajustadas apenas em AppServiceProvider::configureTallStackUi().
+ */
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-primary-50: oklch(97.9% 0.021 166.113);
+    --color-primary-100: oklch(95% 0.052 163.051);
+    --color-primary-200: oklch(90.5% 0.093 164.15);
+    --color-primary-300: oklch(84.5% 0.143 164.978);
+    --color-primary-400: oklch(76.5% 0.177 163.223);
+    --color-primary-500: oklch(69.6% 0.17 162.48);
+    --color-primary-600: oklch(59.6% 0.145 163.225);
+    --color-primary-700: oklch(50.8% 0.118 165.612);
+    --color-primary-800: oklch(43.2% 0.095 166.913);
+    --color-primary-900: oklch(37.8% 0.077 168.94);
+    --color-primary-950: oklch(26.2% 0.051 172.552);
 }
