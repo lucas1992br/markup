@@ -1,5 +1,34 @@
 <?php
 
+use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'welcome')->name('home');
+/*
+|--------------------------------------------------------------------------
+| Application pages
+|--------------------------------------------------------------------------
+|
+| Every page is a full-page Livewire component behind `auth` + `active`, protected by
+| `can:<permission>` and named by area. Each phase registers its routes here as it builds
+| the page; the sidebar (App\Support\Navigation) only shows items whose route exists:
+|
+|   dashboard                                   can:view-dashboard
+|   imports.*                                   can:manage-imports
+|   orders.*                                    can:view-orders
+|   unlinked-skus.*                             can:link-skus
+|   profitability.by-sku                        can:view-margins
+|   profitability.{abc,matrix,evolution}        can:view-analytics
+|   pricing.expenses.*                          can:manage-expenses
+|   pricing.parameters.*                        can:manage-pricing-parameters
+|   pricing.{simulator,deviation}               can:use-pricing
+|   catalog.{products,listings,accounts,fees}.* can:manage-{products,listings,accounts,fees}
+|   users.*                                     can:manage-users
+|
+| Example: Route::livewire('/produtos', Catalog\Products\Index::class)
+|              ->middleware('can:manage-products')->name('catalog.products.index');
+|
+*/
+
+Route::middleware(['auth', 'active'])->group(function (): void {
+    Route::get('/', HomeController::class)->name('home');
+});

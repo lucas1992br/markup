@@ -67,5 +67,37 @@ class AppServiceProvider extends ServiceProvider
             ->card()
             ->block('wrapper.second')
             ->append('ring-1 ring-gray-200/60 dark:ring-dark-600/50');
+
+        $this->collapseSidebarBelowLargeScreens();
+    }
+
+    /**
+     * Move the layout breakpoint from `md` (768px) to `lg` (1024px): below 1024px the
+     * sidebar collapses into the mobile drawer opened by the header button.
+     */
+    protected function collapseSidebarBelowLargeScreens(): void
+    {
+        TallStackUi::customize()
+            ->layout()
+            ->block([
+                'wrapper.second.expanded' => 'lg:pl-72',
+                'wrapper.second.collapsed' => 'lg:pl-22',
+                'main' => 'mx-auto w-full max-w-full p-4 sm:p-6 lg:p-10',
+            ]);
+
+        TallStackUi::customize()
+            ->layout('header')
+            ->block([
+                'button.class' => 'lg:hidden cursor-pointer',
+                'collapse.class' => 'hidden lg:block cursor-pointer',
+            ]);
+
+        TallStackUi::customize()
+            ->sideBar()
+            ->block([
+                'mobile.wrapper.first' => 'relative z-50 lg:hidden',
+                'desktop.wrapper.first.base' => 'hidden lg:fixed lg:inset-y-0 lg:z-40 lg:flex lg:flex-col',
+                'desktop.wrapper.first.size' => 'lg:w-72',
+            ]);
     }
 }
