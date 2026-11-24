@@ -42,7 +42,7 @@ trait WithTableControls
     /**
      * Sort applied on first load and whenever the client requests an invalid one.
      *
-     * @return array{column: string, direction: string}
+     * @return array{column: string, direction: 'asc'|'desc'}
      */
     protected function defaultSort(): array
     {
@@ -175,7 +175,7 @@ trait WithTableControls
      * Keep a client-provided sort only when the column is allowed and the direction valid.
      *
      * @param  array<array-key, mixed>  $sort
-     * @return array{column: string, direction: string}
+     * @return array{column: string, direction: 'asc'|'desc'}
      */
     private function normalizedSort(array $sort): array
     {

@@ -20,7 +20,7 @@ pest()->extend(TestCase::class)
     ->in('Feature');
 
 pest()->use(SeedsLookups::class)
-    ->in('Feature/Models', 'Feature/Layout', 'Feature/Filters', 'Feature/Routing');
+    ->in('Feature/Models', 'Feature/Layout', 'Feature/Filters', 'Feature/Routing', 'Feature/Auth', 'Feature/Users');
 
 /*
 |--------------------------------------------------------------------------

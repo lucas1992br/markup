@@ -39,6 +39,17 @@ class User extends Authenticatable
     use HasFactory, HasRoles, LogsActivity, Notifiable;
 
     /**
+     * Profiles (spatie roles) a user may have, mapped to their display label.
+     *
+     * @var array<string, string>
+     */
+    public const array ROLE_LABELS = [
+        'admin' => 'Admin',
+        'financeiro' => 'Financeiro',
+        'operacional' => 'Operacional',
+    ];
+
+    /**
      * Defaults mirroring the database, so unsaved and freshly created models expose them.
      *
      * @var array<string, mixed>
@@ -93,6 +104,24 @@ class User extends Authenticatable
     public function imports(): HasMany
     {
         return $this->hasMany(Import::class);
+    }
+
+    /**
+     * Name of the user's profile (a user has exactly one role).
+     */
+    public function roleName(): ?string
+    {
+        return $this->getRoleNames()->first();
+    }
+
+    /**
+     * Display label of the user's profile.
+     */
+    public function roleLabel(): ?string
+    {
+        $roleName = $this->roleName();
+
+        return $roleName === null ? null : (self::ROLE_LABELS[$roleName] ?? $roleName);
     }
 
     /**

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\HomeController;
+use App\Livewire\Users;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -31,4 +32,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'active'])->group(function (): void {
     Route::get('/', HomeController::class)->name('home');
+
+    Route::livewire('/usuarios', Users\Index::class)
+        ->middleware('can:manage-users')
+        ->name('users.index');
 });

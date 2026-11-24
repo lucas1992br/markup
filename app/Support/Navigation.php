@@ -67,6 +67,32 @@ class Navigation
     ];
 
     /**
+     * Home screen (route name) of each role, in priority order: the first role the user has wins.
+     *
+     * @var array<string, string>
+     */
+    public const array HOME_ROUTE_BY_ROLE = [
+        'admin' => 'dashboard',
+        'financeiro' => 'dashboard',
+        'operacional' => 'orders.index',
+    ];
+
+    /**
+     * Route name of the post-login screen of the user's role (Admin/Financeiro → `dashboard`,
+     * Operacional → `orders.index`), whether or not that page is registered yet.
+     */
+    public static function homeRouteForRole(User $user): ?string
+    {
+        foreach (self::HOME_ROUTE_BY_ROLE as $role => $routeName) {
+            if ($user->hasRole($role)) {
+                return $routeName;
+            }
+        }
+
+        return null;
+    }
+
+    /**
      * Groups whose items have a registered route; groups left without items are dropped.
      *
      * @return list<array{label: string|null, items: list<array{label: string, route: string, active: string, permission: string, icon: string}>}>

@@ -48,11 +48,17 @@ test('admin sees every item with a registered route', function () {
 });
 
 test('items whose route is not registered are hidden', function () {
-    $this->actingAs(User::factory()->admin()->create())
+    $view = $this->actingAs(User::factory()->admin()->create())
         ->blade('<x-layouts.app>Conteúdo</x-layouts.app>')
-        ->assertSee('Conteúdo')
-        ->assertDontSee('data-menu-item=', false)
-        ->assertDontSee('Cadastros');
+        ->assertSee('Conteúdo');
+
+    foreach (Navigation::MENU as $group) {
+        foreach ($group['items'] as $item) {
+            Route::has($item['route'])
+                ? $view->assertSee('data-menu-item="'.$item['route'].'"', false)
+                : $view->assertDontSee('data-menu-item="'.$item['route'].'"', false);
+        }
+    }
 });
 
 test('the item of the current page is highlighted', function () {

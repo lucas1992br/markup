@@ -20,7 +20,7 @@ test('common attributes use portuguese names', function () {
 });
 
 test('framework auth, pagination and password messages are translated', function () {
-    expect(__('auth.failed'))->toBe('Essas credenciais não correspondem aos nossos registros.')
+    expect(__('auth.failed'))->toBe('Credenciais inválidas.')
         ->and(__('pagination.next'))->toBe('Próximo &raquo;')
         ->and(__('passwords.reset'))->toBe('Sua senha foi redefinida.');
 });
