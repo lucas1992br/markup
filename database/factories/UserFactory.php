@@ -43,4 +43,46 @@ class UserFactory extends Factory
             'email_verified_at' => null,
         ]);
     }
+
+    /**
+     * Give the user the `admin` role (requires the roles to be seeded).
+     */
+    public function admin(): static
+    {
+        return $this->withRole('admin');
+    }
+
+    /**
+     * Give the user the `financeiro` role (requires the roles to be seeded).
+     */
+    public function financeiro(): static
+    {
+        return $this->withRole('financeiro');
+    }
+
+    /**
+     * Give the user the `operacional` role (requires the roles to be seeded).
+     */
+    public function operacional(): static
+    {
+        return $this->withRole('operacional');
+    }
+
+    /**
+     * Indicate that the user is blocked from signing in.
+     */
+    public function inactive(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'is_active' => false,
+        ]);
+    }
+
+    /**
+     * Assign the given role after the user is created.
+     */
+    protected function withRole(string $role): static
+    {
+        return $this->afterCreating(fn (User $user) => $user->assignRole($role));
+    }
 }
