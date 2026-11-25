@@ -36,6 +36,16 @@ class ImportFactory extends Factory
     }
 
     /**
+     * Indicate that the spreadsheet is waiting in the queue.
+     */
+    public function pending(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'import_status_id' => ImportStatus::fromSlug(ImportStatus::PENDING)->id,
+        ]);
+    }
+
+    /**
      * Indicate that the spreadsheet is being processed.
      */
     public function processing(): static

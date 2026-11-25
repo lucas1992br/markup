@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\HomeController;
 use App\Livewire\Catalog;
+use App\Livewire\Imports;
 use App\Livewire\Users;
 use Illuminate\Support\Facades\Route;
 
@@ -33,6 +34,14 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'active'])->group(function (): void {
     Route::get('/', HomeController::class)->name('home');
+
+    Route::livewire('/importacoes', Imports\Index::class)
+        ->middleware('can:manage-imports')
+        ->name('imports.index');
+
+    Route::livewire('/importacoes/{import}', Imports\Show::class)
+        ->middleware('can:manage-imports')
+        ->name('imports.show');
 
     Route::livewire('/contas', Catalog\Accounts\Index::class)
         ->middleware('can:manage-accounts')

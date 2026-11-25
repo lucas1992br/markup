@@ -30,6 +30,27 @@ class ImportStatus extends LookupModel
     public const string FAILED = 'falhou';
 
     /**
+     * Badge color of each status on the import screens.
+     *
+     * @var array<string, string>
+     */
+    public const array BADGE_COLORS = [
+        self::PENDING => 'slate',
+        self::PROCESSING => 'blue',
+        self::COMPLETED => 'green',
+        self::COMPLETED_WITH_ERRORS => 'amber',
+        self::FAILED => 'red',
+    ];
+
+    /**
+     * Color of the badge that represents this status.
+     */
+    public function badgeColor(): string
+    {
+        return self::BADGE_COLORS[$this->slug] ?? 'gray';
+    }
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
