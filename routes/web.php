@@ -68,6 +68,18 @@ Route::middleware(['auth', 'active'])->group(function (): void {
         ->middleware('can:view-margins')
         ->name('profitability.by-sku');
 
+    Route::livewire('/curva-abc', Profitability\AbcCurve::class)
+        ->middleware('can:view-analytics')
+        ->name('profitability.abc');
+
+    Route::livewire('/matriz-volume-margem', Profitability\Matrix::class)
+        ->middleware('can:view-analytics')
+        ->name('profitability.matrix');
+
+    Route::livewire('/evolucao-de-margem', Profitability\Evolution::class)
+        ->middleware('can:view-analytics')
+        ->name('profitability.evolution');
+
     Route::livewire('/despesas-fixas', Pricing\Expenses\Index::class)
         ->middleware('can:manage-expenses')
         ->name('pricing.expenses.index');
