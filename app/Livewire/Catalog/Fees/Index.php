@@ -173,7 +173,7 @@ class Index extends Component
     #[Computed]
     public function accountOptions(): array
     {
-        return MarketplaceAccount::query()
+        return array_values(MarketplaceAccount::query()
             ->with('marketplace')
             ->orderBy('store_name')
             ->get()
@@ -181,8 +181,7 @@ class Index extends Component
                 'label' => "{$account->marketplace->name} — {$account->store_name}",
                 'value' => $account->id,
             ])
-            ->values()
-            ->all();
+            ->all());
     }
 
     /**

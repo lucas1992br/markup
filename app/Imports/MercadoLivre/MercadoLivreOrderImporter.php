@@ -216,7 +216,7 @@ class MercadoLivreOrderImporter extends XlsxImporter
             }
         }
 
-        if ($errors === []) {
+        if ($errors === [] && $lines !== []) {
             try {
                 $firstLine = array_key_first($rows);
 
@@ -376,10 +376,18 @@ class MercadoLivreOrderImporter extends XlsxImporter
     }
 
     /**
-     * @param  array<int, array{soldAt: CarbonImmutable}>  $lines
+     * @param  non-empty-array<int, array{soldAt: CarbonImmutable}>  $lines
      */
     private function earliestSoldAt(array $lines): CarbonImmutable
     {
-        return min(array_column($lines, 'soldAt'));
+        $earliest = $lines[array_key_first($lines)]['soldAt'];
+
+        foreach ($lines as $line) {
+            if ($line['soldAt']->lessThan($earliest)) {
+                $earliest = $line['soldAt'];
+            }
+        }
+
+        return $earliest;
     }
 }

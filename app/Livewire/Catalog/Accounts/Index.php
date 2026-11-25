@@ -22,6 +22,8 @@ use Livewire\Component;
  * The three marketplaces are seeded and fixed; only their accounts are managed here.
  * An account with orders, imports, listings or fees cannot be deleted, only deactivated.
  * Every action authorizes `manage-accounts` on the server.
+ *
+ * @property-read list<array{label: string, value: string}> $marketplaceOptions
  */
 #[Title('Contas')]
 class Index extends Component
@@ -189,12 +191,11 @@ class Index extends Component
     #[Computed]
     public function marketplaceOptions(): array
     {
-        return Marketplace::query()
+        return array_values(Marketplace::query()
             ->orderBy('name')
             ->get(['name', 'slug'])
             ->map(fn (Marketplace $marketplace): array => ['label' => $marketplace->name, 'value' => $marketplace->slug])
-            ->values()
-            ->all();
+            ->all());
     }
 
     /**
@@ -205,12 +206,11 @@ class Index extends Component
     #[Computed]
     public function marketplaceIdOptions(): array
     {
-        return Marketplace::query()
+        return array_values(Marketplace::query()
             ->orderBy('name')
             ->get(['id', 'name'])
             ->map(fn (Marketplace $marketplace): array => ['label' => $marketplace->name, 'value' => $marketplace->id])
-            ->values()
-            ->all();
+            ->all());
     }
 
     /**

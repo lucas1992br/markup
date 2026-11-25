@@ -5,6 +5,7 @@ namespace App\Support;
 use BcMath\Number;
 use DivisionByZeroError;
 use RoundingMode;
+use ValueError;
 
 /**
  * Arbitrary-precision decimal arithmetic built on top of BcMath\Number.
@@ -32,6 +33,8 @@ final class Decimal
 
     /**
      * Convert the given value into a BcMath\Number.
+     *
+     * @throws ValueError when the string is not numeric.
      */
     public static function of(Number|string|int $value): Number
     {
@@ -39,7 +42,17 @@ final class Decimal
             return $value;
         }
 
-        return new Number(is_int($value) ? (string) $value : trim($value));
+        if (is_int($value)) {
+            return new Number($value);
+        }
+
+        $value = trim($value);
+
+        if (! is_numeric($value)) {
+            throw new ValueError("Decimal value must be numeric, \"{$value}\" given.");
+        }
+
+        return new Number($value);
     }
 
     /**

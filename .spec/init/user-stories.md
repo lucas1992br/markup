@@ -416,27 +416,27 @@ O **Markup App** é um sistema single-tenant de gestão financeira para uma loji
 
 | ID | Story | Priority | Status |
 |----|-------|----------|--------|
-| US-1.1 | Entrar no sistema | High | Pending |
-| US-1.2 | Acesso restrito por perfil | High | Pending |
-| US-2.1 | Cadastrar contas de marketplace | High | Pending |
-| US-2.2 | Cadastrar produtos com histórico de custo | High | Pending |
-| US-2.4 | Cadastrar anúncios (vínculo SKU) | High | Pending |
-| US-3.1 | Enviar xlsx de pedidos | High | Pending |
-| US-3.2 | Importação idempotente | High | Pending |
-| US-3.3 | Calcular MC dos itens na importação | High | Pending |
-| US-4.1 | Vincular itens importados a produtos | High | Pending |
-| US-5.2 | Rentabilidade por SKU | High | Pending |
-| US-5.3 | Dashboard de MC | High | Pending |
-| US-6.1 | Lançar despesas fixas do mês | High | Pending |
-| US-6.3 | Definir parâmetros de precificação | High | Pending |
-| US-7.1 | Simular preço sugerido | High | Pending |
-| US-7.2 | Ver desvio de margem | High | Pending |
-| US-2.5 | Cadastrar taxas dos marketplaces | High | Pending |
-| US-1.3 | Gerenciar usuários | Medium | Pending |
-| US-2.3 | Cadastrar kits | Medium | Pending |
-| US-3.4 | Ver erros e reprocessar importação | Medium | Pending |
-| US-5.1 | Consultar pedidos | Medium | Pending |
+| US-1.1 | Entrar no sistema | High | Done |
+| US-1.2 | Acesso restrito por perfil | High | Done |
+| US-2.1 | Cadastrar contas de marketplace | High | Done |
+| US-2.2 | Cadastrar produtos com histórico de custo | High | Done |
+| US-2.4 | Cadastrar anúncios (vínculo SKU) | High | Done |
+| US-3.1 | Enviar xlsx de pedidos | High | Done (Mercado Livre, Shopee) — TikTok Shop pendente: Phase 18 bloqueada sem xlsx real |
+| US-3.2 | Importação idempotente | High | Done |
+| US-3.3 | Calcular MC dos itens na importação | High | Done |
+| US-4.1 | Vincular itens importados a produtos | High | Done |
+| US-5.2 | Rentabilidade por SKU | High | Done |
+| US-5.3 | Dashboard de MC | High | Done |
+| US-6.1 | Lançar despesas fixas do mês | High | Done |
+| US-6.3 | Definir parâmetros de precificação | High | Done |
+| US-7.1 | Simular preço sugerido | High | Done |
+| US-7.2 | Ver desvio de margem | High | Done |
+| US-2.5 | Cadastrar taxas dos marketplaces | High | Done |
+| US-1.3 | Gerenciar usuários | Medium | Done |
+| US-2.3 | Cadastrar kits | Medium | Done |
+| US-3.4 | Ver erros e reprocessar importação | Medium | Done |
+| US-5.1 | Consultar pedidos | Medium | Done |
 | US-5.4 | Curva ABC por MC | Medium | Pending |
 | US-5.5 | Matriz volume × margem | Medium | Pending |
 | US-5.6 | Evolução de margem | Medium | Pending |
-| US-6.2 | Copiar despesas recorrentes | Medium | Pending |
+| US-6.2 | Copiar despesas recorrentes | Medium | Done |
