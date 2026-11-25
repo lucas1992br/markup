@@ -3,9 +3,11 @@
 namespace App\Models;
 
 use App\Models\Concerns\AuditsChanges;
+use App\Observers\ListingObserver;
 use Carbon\CarbonImmutable;
 use Database\Factories\ListingFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -26,6 +28,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property-read MarketplaceAccount $marketplaceAccount
  * @property-read Collection<int, OrderItem> $orderItems
  */
+#[ObservedBy(ListingObserver::class)]
 #[Fillable(['product_id', 'marketplace_account_id', 'listing_code', 'marketplace_sku', 'variation', 'current_price'])]
 class Listing extends Model
 {

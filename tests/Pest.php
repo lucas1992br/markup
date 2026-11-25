@@ -20,7 +20,7 @@ pest()->extend(TestCase::class)
     ->in('Feature');
 
 pest()->use(SeedsLookups::class)
-    ->in('Feature/Models', 'Feature/Layout', 'Feature/Filters', 'Feature/Routing', 'Feature/Auth', 'Feature/Users', 'Feature/Catalog', 'Feature/Services', 'Feature/Imports');
+    ->in('Feature/Models', 'Feature/Layout', 'Feature/Filters', 'Feature/Routing', 'Feature/Auth', 'Feature/Users', 'Feature/Catalog', 'Feature/Services', 'Feature/Imports', 'Feature/UnlinkedSkus');
 
 pest()->extend(TestCase::class)
     ->use(RefreshDatabase::class, SeedsLookups::class)

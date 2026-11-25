@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\User;
+use App\Services\Catalog\UnlinkedSkuGroups;
 use Illuminate\Support\Facades\Route;
 
 /**
@@ -76,6 +77,21 @@ class Navigation
         'financeiro' => 'dashboard',
         'operacional' => 'orders.index',
     ];
+
+    /**
+     * Badge shown next to a menu item: the number of pending SKU groups on "SKUs não vinculados"
+     * (null when there is nothing pending or the item has no badge).
+     */
+    public static function badgeFor(string $routeName): ?string
+    {
+        if ($routeName !== 'unlinked-skus.index') {
+            return null;
+        }
+
+        $pendingGroups = app(UnlinkedSkuGroups::class)->count();
+
+        return $pendingGroups > 0 ? (string) $pendingGroups : null;
+    }
 
     /**
      * Route name of the post-login screen of the user's role (Admin/Financeiro → `dashboard`,

@@ -64,6 +64,7 @@
                                         :icon="$item['icon']"
                                         :route="route($item['route'])"
                                         :current="request()->routeIs($item['active'])"
+                                        :badge="\App\Support\Navigation::badgeFor($item['route'])"
                                         data-menu-item="{{ $item['route'] }}"
                                     />
                                 @endcan

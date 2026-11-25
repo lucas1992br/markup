@@ -3,6 +3,7 @@
 use App\Http\Controllers\HomeController;
 use App\Livewire\Catalog;
 use App\Livewire\Imports;
+use App\Livewire\UnlinkedSkus;
 use App\Livewire\Users;
 use Illuminate\Support\Facades\Route;
 
@@ -43,6 +44,10 @@ Route::middleware(['auth', 'active'])->group(function (): void {
         ->middleware('can:manage-imports')
         ->name('imports.show');
 
+    Route::livewire('/skus-nao-vinculados', UnlinkedSkus\Index::class)
+        ->middleware('can:link-skus')
+        ->name('unlinked-skus.index');
+
     Route::livewire('/contas', Catalog\Accounts\Index::class)
         ->middleware('can:manage-accounts')
         ->name('catalog.accounts.index');
@@ -50,6 +55,10 @@ Route::middleware(['auth', 'active'])->group(function (): void {
     Route::livewire('/produtos', Catalog\Products\Index::class)
         ->middleware('can:manage-products')
         ->name('catalog.products.index');
+
+    Route::livewire('/anuncios', Catalog\Listings\Index::class)
+        ->middleware('can:manage-listings')
+        ->name('catalog.listings.index');
 
     Route::livewire('/taxas', Catalog\Fees\Index::class)
         ->middleware('can:manage-fees')
