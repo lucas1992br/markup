@@ -260,20 +260,20 @@ class MercadoLivreOrderImporter extends XlsxImporter
             throw new InvalidImportedDataException("Status de envio desconhecido: \"{$row[self::SHIPMENT_STATUS]}\".");
         }
 
-        $this->amount($row[self::MERCADO_PAGO_FEE], 'tarifa do Mercado Pago');
-        $this->amount($row[self::MARKETPLACE_FEE], 'tarifa da plataforma');
+        $this->parseAmount($row[self::MERCADO_PAGO_FEE], 'tarifa do Mercado Pago');
+        $this->parseAmount($row[self::MARKETPLACE_FEE], 'tarifa da plataforma');
 
         return [
             'paymentStatus' => $paymentStatus,
             'shipmentStatus' => $shipmentStatus,
-            'soldAt' => $this->date($row[self::SOLD_AT], 'data da compra'),
-            'payoutDate' => $row[self::PAYOUT_DATE] === null ? null : $this->date($row[self::PAYOUT_DATE], 'data de liberação do dinheiro'),
+            'soldAt' => $this->parseDate($row[self::SOLD_AT], 'data da compra'),
+            'payoutDate' => $row[self::PAYOUT_DATE] === null ? null : $this->parseDate($row[self::PAYOUT_DATE], 'data de liberação do dinheiro'),
             'listingCode' => (string) $row[self::LISTING_CODE],
             'sku' => $row[self::SKU],
-            'amount' => $this->amount($row[self::AMOUNT], 'valor do produto', required: true),
-            'shipping' => ltrim(Decimal::money($this->amount($row[self::SHIPPING], 'frete')), '-'),
-            'discount' => ltrim(Decimal::money($this->amount($row[self::DISCOUNT], 'desconto')), '-'),
-            'netAmount' => $this->amount($row[self::NET_AMOUNT], 'valor total recebido'),
+            'amount' => $this->parseAmount($row[self::AMOUNT], 'valor do produto', required: true),
+            'shipping' => ltrim(Decimal::money($this->parseAmount($row[self::SHIPPING], 'frete')), '-'),
+            'discount' => ltrim(Decimal::money($this->parseAmount($row[self::DISCOUNT], 'desconto')), '-'),
+            'netAmount' => $this->parseAmount($row[self::NET_AMOUNT], 'valor total recebido'),
         ];
     }
 
@@ -381,58 +381,5 @@ class MercadoLivreOrderImporter extends XlsxImporter
     private function earliestSoldAt(array $lines): CarbonImmutable
     {
         return min(array_column($lines, 'soldAt'));
-    }
-
-    /**
-     * Parse an amount in export (`1234.56`) or Brazilian (`1.234,56`, `R$ 1.234,56`) format into a
-     * plain decimal string; a blank optional amount is zero.
-     *
-     * @throws InvalidImportedDataException when the amount is missing (if required) or not numeric.
-     */
-    private function amount(?string $value, string $field, bool $required = false): string
-    {
-        if ($value === null) {
-            if ($required) {
-                throw new InvalidImportedDataException("Campo obrigatório vazio: {$field}.");
-            }
-
-            return '0';
-        }
-
-        $number = preg_replace('/^R\$|\s+/u', '', $value) ?? '';
-
-        if (str_contains($number, ',')) {
-            $number = str_replace(['.', ','], ['', '.'], $number);
-        } elseif (preg_match('/^-?\d{1,3}(\.\d{3})+$/', $number) === 1) {
-            $number = str_replace('.', '', $number);
-        }
-
-        if (preg_match('/^-?\d+(\.\d+)?$/', $number) !== 1) {
-            throw new InvalidImportedDataException("Valor inválido em {$field}: \"{$value}\".");
-        }
-
-        return $number;
-    }
-
-    /**
-     * Parse a `dd/mm/aaaa` date (optionally followed by the time) or an `aaaa-mm-dd` date.
-     *
-     * @throws InvalidImportedDataException when the date is missing or malformed.
-     */
-    private function date(?string $value, string $field): CarbonImmutable
-    {
-        foreach (['!d/m/Y H:i:s', '!d/m/Y H:i', '!d/m/Y', '!Y-m-d H:i:s', '!Y-m-d'] as $format) {
-            $date = $value === null ? false : rescue(
-                fn () => CarbonImmutable::createFromFormat($format, $value),
-                false,
-                report: false,
-            );
-
-            if ($date instanceof CarbonImmutable && $date->format(ltrim($format, '!')) === $value) {
-                return $date;
-            }
-        }
-
-        throw new InvalidImportedDataException("Data inválida em {$field}: \"{$value}\".");
     }
 }

@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Imports\Fixture\FixtureImporter;
 use App\Imports\ImporterRegistry;
 use App\Imports\MercadoLivre\MercadoLivreOrderImporter;
+use App\Imports\Shopee\ShopeeOrderImporter;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\Facades\Date;
@@ -38,6 +39,7 @@ class AppServiceProvider extends ServiceProvider
             }
 
             $registry->register($app->make(MercadoLivreOrderImporter::class));
+            $registry->register($app->make(ShopeeOrderImporter::class));
 
             return $registry;
         });
