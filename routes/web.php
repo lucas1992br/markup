@@ -66,6 +66,14 @@ Route::middleware(['auth', 'active'])->group(function (): void {
         ->middleware('can:manage-pricing-parameters')
         ->name('pricing.parameters.index');
 
+    Route::livewire('/simulador', Pricing\Simulator::class)
+        ->middleware('can:use-pricing')
+        ->name('pricing.simulator');
+
+    Route::livewire('/desvio-de-margem', Pricing\MarginDeviation::class)
+        ->middleware('can:use-pricing')
+        ->name('pricing.deviation');
+
     Route::livewire('/contas', Catalog\Accounts\Index::class)
         ->middleware('can:manage-accounts')
         ->name('catalog.accounts.index');
