@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Imports\Fixture\FixtureImporter;
 use App\Imports\ImporterRegistry;
+use App\Imports\MercadoLivre\MercadoLivreOrderImporter;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\Facades\Date;
@@ -24,7 +25,8 @@ class AppServiceProvider extends ServiceProvider
 
     /**
      * Register the marketplace spreadsheet importers. The fixture importer (internal columns) is
-     * only available while running the test suite; the real marketplaces come in later phases.
+     * only available while running the test suite, registered first so it reads the spreadsheets of
+     * every marketplace there; elsewhere each marketplace uses its real importer.
      */
     protected function registerImporters(): void
     {
@@ -34,6 +36,8 @@ class AppServiceProvider extends ServiceProvider
             if ($app->runningUnitTests()) {
                 $registry->register($app->make(FixtureImporter::class));
             }
+
+            $registry->register($app->make(MercadoLivreOrderImporter::class));
 
             return $registry;
         });
