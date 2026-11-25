@@ -2,9 +2,11 @@
 
 use App\Http\Controllers\HomeController;
 use App\Livewire\Catalog;
+use App\Livewire\Dashboard;
 use App\Livewire\Imports;
 use App\Livewire\Orders;
 use App\Livewire\Pricing;
+use App\Livewire\Profitability;
 use App\Livewire\UnlinkedSkus;
 use App\Livewire\Users;
 use Illuminate\Support\Facades\Route;
@@ -38,6 +40,10 @@ use Illuminate\Support\Facades\Route;
 Route::middleware(['auth', 'active'])->group(function (): void {
     Route::get('/', HomeController::class)->name('home');
 
+    Route::livewire('/dashboard', Dashboard::class)
+        ->middleware('can:view-dashboard')
+        ->name('dashboard');
+
     Route::livewire('/importacoes', Imports\Index::class)
         ->middleware('can:manage-imports')
         ->name('imports.index');
@@ -57,6 +63,10 @@ Route::middleware(['auth', 'active'])->group(function (): void {
     Route::livewire('/skus-nao-vinculados', UnlinkedSkus\Index::class)
         ->middleware('can:link-skus')
         ->name('unlinked-skus.index');
+
+    Route::livewire('/rentabilidade', Profitability\BySku::class)
+        ->middleware('can:view-margins')
+        ->name('profitability.by-sku');
 
     Route::livewire('/despesas-fixas', Pricing\Expenses\Index::class)
         ->middleware('can:manage-expenses')
