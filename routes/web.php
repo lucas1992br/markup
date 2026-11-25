@@ -3,6 +3,7 @@
 use App\Http\Controllers\HomeController;
 use App\Livewire\Catalog;
 use App\Livewire\Imports;
+use App\Livewire\Orders;
 use App\Livewire\UnlinkedSkus;
 use App\Livewire\Users;
 use Illuminate\Support\Facades\Route;
@@ -43,6 +44,14 @@ Route::middleware(['auth', 'active'])->group(function (): void {
     Route::livewire('/importacoes/{import}', Imports\Show::class)
         ->middleware('can:manage-imports')
         ->name('imports.show');
+
+    Route::livewire('/pedidos', Orders\Index::class)
+        ->middleware('can:view-orders')
+        ->name('orders.index');
+
+    Route::livewire('/pedidos/{order}', Orders\Show::class)
+        ->middleware('can:view-orders')
+        ->name('orders.show');
 
     Route::livewire('/skus-nao-vinculados', UnlinkedSkus\Index::class)
         ->middleware('can:link-skus')
