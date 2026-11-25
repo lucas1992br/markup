@@ -38,6 +38,10 @@ Route::middleware(['auth', 'active'])->group(function (): void {
         ->middleware('can:manage-accounts')
         ->name('catalog.accounts.index');
 
+    Route::livewire('/produtos', Catalog\Products\Index::class)
+        ->middleware('can:manage-products')
+        ->name('catalog.products.index');
+
     Route::livewire('/taxas', Catalog\Fees\Index::class)
         ->middleware('can:manage-fees')
         ->name('catalog.fees.index');
