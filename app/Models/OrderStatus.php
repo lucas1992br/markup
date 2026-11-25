@@ -30,6 +30,19 @@ class OrderStatus extends LookupModel
     public const string RETURNED = 'devolvido';
 
     /**
+     * Every seeded status slug, usable without touching the database (e.g. to validate imported data).
+     *
+     * @var list<string>
+     */
+    public const array SLUGS = [
+        self::PAID,
+        self::SHIPPED,
+        self::DELIVERED,
+        self::CANCELED,
+        self::RETURNED,
+    ];
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
