@@ -4,6 +4,7 @@ use App\Http\Controllers\HomeController;
 use App\Livewire\Catalog;
 use App\Livewire\Imports;
 use App\Livewire\Orders;
+use App\Livewire\Pricing;
 use App\Livewire\UnlinkedSkus;
 use App\Livewire\Users;
 use Illuminate\Support\Facades\Route;
@@ -56,6 +57,14 @@ Route::middleware(['auth', 'active'])->group(function (): void {
     Route::livewire('/skus-nao-vinculados', UnlinkedSkus\Index::class)
         ->middleware('can:link-skus')
         ->name('unlinked-skus.index');
+
+    Route::livewire('/despesas-fixas', Pricing\Expenses\Index::class)
+        ->middleware('can:manage-expenses')
+        ->name('pricing.expenses.index');
+
+    Route::livewire('/parametros', Pricing\Parameters\Index::class)
+        ->middleware('can:manage-pricing-parameters')
+        ->name('pricing.parameters.index');
 
     Route::livewire('/contas', Catalog\Accounts\Index::class)
         ->middleware('can:manage-accounts')
