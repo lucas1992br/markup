@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\HomeController;
+use App\Livewire\Catalog;
 use App\Livewire\Users;
 use Illuminate\Support\Facades\Route;
 
@@ -32,6 +33,14 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'active'])->group(function (): void {
     Route::get('/', HomeController::class)->name('home');
+
+    Route::livewire('/contas', Catalog\Accounts\Index::class)
+        ->middleware('can:manage-accounts')
+        ->name('catalog.accounts.index');
+
+    Route::livewire('/taxas', Catalog\Fees\Index::class)
+        ->middleware('can:manage-fees')
+        ->name('catalog.fees.index');
 
     Route::livewire('/usuarios', Users\Index::class)
         ->middleware('can:manage-users')
